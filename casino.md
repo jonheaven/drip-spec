@@ -25,7 +25,7 @@ The player's net is `prizeTotal − stakeTotal`. Cashing out pays `deposit − F
 
 **The player sends:**
 
-- `index = i`, `game`, `params` (`u:<bp>` / `o:<bp>` for dice, `line` for slots) and `stakeKoinu`;
+- `index = i`, `game`, `params` (`u:<bp>` / `o:<bp>` for dice, `h` / `t` for flip, `x:<hundredths>` for limbo, `line` for slots and wheel) and `stakeKoinu`;
 - `stakeTotal = previous + stake`, with `stakeSig` (the stake tab payment for that total);
 - `prizeTotalBefore`, with `prizeCosign` (the player's signature on the prize tab update at that total);
 - `clientSeed`, and `betSig` over all of it (`drip-casino-bet-v1`).
@@ -78,6 +78,27 @@ Any mismatch halts the session. The player keeps the last good prize IOU and can
 - Three reels from `extractRandomIndices(rollSeed, 3, 8, mapping 2)`.
 - Only triples pay: seven 200, diamond 120, bar 80, bell 40, grapes 20, orange 16, lemon 10, cherry 6.
 - Return to player is 96.09%.
+
+**Flip** (`h` or `t`)
+
+- `side = unbiasedMod(rollSeed, 2)`: 0 is heads, 1 is tails.
+- A matching side pays `floor(stake × 19800 / 10000)` (1.98×).
+- Return to player is exactly 99%.
+
+**Limbo** (`x:<t>`, t in hundredths from 110 to 10000, so 1.10× to 100×)
+
+- `u = unbiasedMod(rollSeed, 1,000,000)`, and `result = floor(99,000,000 / (u + 1))` in hundredths.
+- The bet wins when result ≥ t and pays `floor(stake × t / 100)`.
+- That makes the win chance `floor(99,000,000 / t) / 1,000,000`, about 0.99 / (t / 100), and the return to player between 98.99% and 99%.
+
+**Wheel** (`line`)
+
+- `sector = unbiasedMod(rollSeed, 12)`.
+- The sectors pay, ×10,000: `[0, 15000, 0, 20000, 0, 30000, 0, 53800, 0, 0, 0, 0]`.
+- The payout is `floor(stake × mult4 / 10000)`.
+- Return to player is exactly 99%.
+
+Games are added only alongside a new release of this document. The house lists the games it plays in `GET /info` as `games`, and refuses any other.
 
 ## Close
 
