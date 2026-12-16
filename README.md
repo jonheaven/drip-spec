@@ -33,7 +33,7 @@ OP_IF <payee> OP_CHECKSIGVERIFY OP_ELSE <expiry> OP_CHECKLOCKTIMEVERIFY OP_DROP 
 
 ## Status
 
-v1 is live on dogecoin.games (Ðrip Instant: dice, slots, flip, limbo and wheel). The reference implementation passes an end-to-end suite on Dogecoin regtest that covers:
+v1 runs on dogecoin.games as Ðrip Instant, with dice, slots, flip, limbo and wheel. The mainnet house opens to players once its bankroll is funded. The reference implementation passes an end-to-end suite on Dogecoin regtest that covers:
 
 - 2,000 spins;
 - forged, replayed and over-limit bets;
