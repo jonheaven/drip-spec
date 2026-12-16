@@ -23,7 +23,7 @@
  * other side assembled. Legacy SIGHASH_ALL, scriptCode = redeem script.
  *
  * Pure: no network, no wallet, no DOM. Shared by Wow, the payee servers and the tests.
- * Spec: dogespecs/spec/protocols/drip/spec.md.
+ * Spec: spec.md in this repository (jonheaven/drip-spec).
  */
 import * as bitcoin from 'bitcoinjs-lib';
 import * as secp from '@noble/secp256k1';
